@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+boto3
+azure-identity
+azure-mgmt-costmanagement
+google-cloud-billing
+sqlalchemy
+psycopg2-binary
+passlib
+argon2-cffi
+python-jose
