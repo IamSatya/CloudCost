@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Dashboard from './components/Dashboard';
+import HistoryPage from './components/HistoryPage';
 import Login from './components/Login';
 
 const App: React.FC = () => {
@@ -35,7 +37,13 @@ const App: React.FC = () => {
           localStorage.setItem('user_id', user_id.toString());
         }} />
       ) : (
-        <Dashboard user={user} onLogout={handleLogout} />
+        <Router>
+          <Routes>
+            <Route path="/" element={<Dashboard user={user} onLogout={handleLogout} />} />
+            <Route path="/history/:period" element={<HistoryPage user={user} onLogout={handleLogout} />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Router>
       )}
     </div>
   );
